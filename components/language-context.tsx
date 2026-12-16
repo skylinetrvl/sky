@@ -3,6 +3,9 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { translations, Language } from "@/lib/i18n";
 
+// Change to true to restore the Arabic language option.
+export const ENABLE_ARABIC: boolean = false;
+
 type LanguageContextType = {
   language: Language;
   setLanguage: (lang: Language) => void;
@@ -13,13 +16,16 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const [preferredLanguage, setPreferredLanguage] = useState<Language>("en");
+  const language: Language = ENABLE_ARABIC ? preferredLanguage : "en";
+  const setLanguage = (lang: Language) => setPreferredLanguage(ENABLE_ARABIC ? lang : "en");
 
   useEffect(() => {
+    if (!ENABLE_ARABIC) return;
     // Check if there's a saved language preference
     const saved = localStorage.getItem("skyline-language") as Language;
     if (saved && (saved === "en" || saved === "ar")) {
-      setLanguage(saved);
+      setPreferredLanguage(saved);
     }
   }, []);
 
