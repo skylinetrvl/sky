@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { useLanguage } from "@/components/language-context";
+import { useLanguage, ENABLE_ARABIC } from "@/components/language-context";
 import { Menu, X, Globe, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -67,6 +67,7 @@ export function Header() {
           {/* Actions */}
           <div className="flex items-center gap-4">
             {/* Language Toggle */}
+            {ENABLE_ARABIC && (
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-2 px-3 py-2 rounded-full bg-secondary hover:bg-secondary/80 transition-colors translate-y-2"
@@ -77,6 +78,7 @@ export function Header() {
                 {language === "en" ? "عربي" : "EN"}
               </span>
             </button>
+            )}
 
             {/* Contact Button - Desktop */}
             <Link href="/contact" className="mt-4">
