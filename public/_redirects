@@ -1,0 +1,3 @@
+# WhatsApp group invitation; use a temporary redirect so its destination can change.
+/join https://chat.whatsapp.com/LXAU0dYHjsO3DSIVvX04Zb?s=cl&p=a&iam=2 302
+/join/ https://chat.whatsapp.com/LXAU0dYHjsO3DSIVvX04Zb?s=cl&p=a&iam=2 302
